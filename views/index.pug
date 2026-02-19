@@ -1,0 +1,29 @@
+doctype html
+html
+    head
+        title Movie List
+        link(rel="stylesheet" href="/css/style.css")
+    body
+        .container
+            header
+                h1 Movie List
+                p Your personal cinema collection
+
+            .movie-grid
+                if movies.length === 0
+                    .empty-state No movies found
+                else
+                    each movie, index in movies
+                        .movie-card
+                            .movie-info
+                                h3= movie.title
+                                .movie-meta
+                                    span.movie-year= movie.year
+                                    span(class=`rating-badge rating-${movie.rating}`)= movie.rating
+                            span.movie-number= String(index + 1).padStart(2, '0')
+
+            .actions
+                form(action="/update" method="GET")
+                    button.btn.btn-update(type="submit") Update Lion King Rating
+                form(action="/delete" method="GET")
+                    button.btn.btn-delete(type="submit") Delete R-Rated Movies
